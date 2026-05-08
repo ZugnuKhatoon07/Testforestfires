@@ -1,0 +1,98 @@
+[
+    {
+        "label": "pickle",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pickle",
+        "description": "pickle",
+        "detail": "pickle",
+        "documentation": {}
+    },
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "numpy",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "numpy",
+        "description": "numpy",
+        "detail": "numpy",
+        "documentation": {}
+    },
+    {
+        "label": "index",
+        "kind": 2,
+        "importPath": "application",
+        "description": "application",
+        "peekOfCode": "def index():\n    return render_template(\"index.html\")\n@app.route('/predicdata', methods=['GET', 'POST'])\ndef predict_datapoint():\n    if request.method == \"POST\":\n        try:\n            # Extracting and cleaning data\n            Temperature = float(request.form.get('Temperature').replace(',', '.'))\n            RH = float(request.form.get('RH').replace(',', '.'))\n            Ws = float(request.form.get('Ws').replace(',', '.'))",
+        "detail": "application",
+        "documentation": {}
+    },
+    {
+        "label": "predict_datapoint",
+        "kind": 2,
+        "importPath": "application",
+        "description": "application",
+        "peekOfCode": "def predict_datapoint():\n    if request.method == \"POST\":\n        try:\n            # Extracting and cleaning data\n            Temperature = float(request.form.get('Temperature').replace(',', '.'))\n            RH = float(request.form.get('RH').replace(',', '.'))\n            Ws = float(request.form.get('Ws').replace(',', '.'))\n            Rain = float(request.form.get('Rain').replace(',', '.'))\n            FFMC = float(request.form.get('FFMC').replace(',', '.'))\n            DMC = float(request.form.get('DMC').replace(',', '.'))",
+        "detail": "application",
+        "documentation": {}
+    },
+    {
+        "label": "application",
+        "kind": 5,
+        "importPath": "application",
+        "description": "application",
+        "peekOfCode": "application = Flask(__name__)\napp = application\n# Import ridge regression and standard scaler pickle\n# Make sure these paths are correct relative to app.py\nridge_model = pickle.load(open('models/ridge.pkl', 'rb'))\nstandard_scaler = pickle.load(open('models/scale.pkl', 'rb'))\n@app.route('/')\ndef index():\n    return render_template(\"index.html\")\n@app.route('/predicdata', methods=['GET', 'POST'])",
+        "detail": "application",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "application",
+        "description": "application",
+        "peekOfCode": "app = application\n# Import ridge regression and standard scaler pickle\n# Make sure these paths are correct relative to app.py\nridge_model = pickle.load(open('models/ridge.pkl', 'rb'))\nstandard_scaler = pickle.load(open('models/scale.pkl', 'rb'))\n@app.route('/')\ndef index():\n    return render_template(\"index.html\")\n@app.route('/predicdata', methods=['GET', 'POST'])\ndef predict_datapoint():",
+        "detail": "application",
+        "documentation": {}
+    },
+    {
+        "label": "ridge_model",
+        "kind": 5,
+        "importPath": "application",
+        "description": "application",
+        "peekOfCode": "ridge_model = pickle.load(open('models/ridge.pkl', 'rb'))\nstandard_scaler = pickle.load(open('models/scale.pkl', 'rb'))\n@app.route('/')\ndef index():\n    return render_template(\"index.html\")\n@app.route('/predicdata', methods=['GET', 'POST'])\ndef predict_datapoint():\n    if request.method == \"POST\":\n        try:\n            # Extracting and cleaning data",
+        "detail": "application",
+        "documentation": {}
+    },
+    {
+        "label": "standard_scaler",
+        "kind": 5,
+        "importPath": "application",
+        "description": "application",
+        "peekOfCode": "standard_scaler = pickle.load(open('models/scale.pkl', 'rb'))\n@app.route('/')\ndef index():\n    return render_template(\"index.html\")\n@app.route('/predicdata', methods=['GET', 'POST'])\ndef predict_datapoint():\n    if request.method == \"POST\":\n        try:\n            # Extracting and cleaning data\n            Temperature = float(request.form.get('Temperature').replace(',', '.'))",
+        "detail": "application",
+        "documentation": {}
+    }
+]
